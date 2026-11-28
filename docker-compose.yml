@@ -131,7 +131,7 @@ services:
   # PRODUKT 3: CHAT (LibreChat MIT)
   # ============================================================
   chat:
-    image: ghcr.io/danny-avila/librechat:latest
+    image: ghcr.io/danny-avila/librechat:v0.8.7
     profiles: ["open", "enterprise"]
     environment:
       HOST: 0.0.0.0
@@ -146,8 +146,28 @@ services:
       ALLOW_REGISTRATION: "true"
       ENDPOINTS: custom
       CONFIG_PATH: /app/librechat.yaml
+      # Open Intelligence Theme (RGB-Tripletts aus brand/theme.json)
+      REACT_APP_THEME_TEXT_PRIMARY: "29 29 31"
+      REACT_APP_THEME_TEXT_SECONDARY: "110 110 115"
+      REACT_APP_THEME_TEXT_TERTIARY: "134 134 139"
+      REACT_APP_THEME_SURFACE_PRIMARY: "255 255 255"
+      REACT_APP_THEME_SURFACE_SECONDARY: "250 250 250"
+      REACT_APP_THEME_SURFACE_TERTIARY: "250 250 250"
+      REACT_APP_THEME_BORDER_MEDIUM: "210 210 215"
+      REACT_APP_THEME_BORDER_LIGHT: "232 232 237"
+      REACT_APP_THEME_BRAND_PURPLE: "0 113 227"
+      REACT_APP_THEME_SURFACE_SUBMIT: "0 113 227"
+      REACT_APP_THEME_SURFACE_SUBMIT_HOVER: "0 100 202"
+      REACT_APP_THEME_HEADER_PRIMARY: "255 255 255"
+      REACT_APP_THEME_HEADER_HOVER: "250 250 250"
     volumes:
       - ./chat/librechat.yaml:/app/librechat.yaml:ro
+      # Branding-Assets (einzelne Dateien, unhasht im Image v0.8.7)
+      - ./brand/chat/logo.svg:/app/client/dist/assets/logo.svg:ro
+      - ./brand/chat/favicon-16x16.png:/app/client/dist/assets/favicon-16x16.png:ro
+      - ./brand/chat/favicon-32x32.png:/app/client/dist/assets/favicon-32x32.png:ro
+      - ./brand/chat/apple-touch-icon-180x180.png:/app/client/dist/assets/apple-touch-icon-180x180.png:ro
+      - ./brand/chat/manifest.webmanifest:/app/client/dist/manifest.webmanifest:ro
     ports:
       - "3080:3080"
     depends_on:
