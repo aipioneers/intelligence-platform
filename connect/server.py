@@ -7,6 +7,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 EDITION = os.getenv("EDITION", "open").lower()
@@ -16,8 +17,53 @@ AUDIT_FILE = Path("/data/audit/mcp_audit_chain.jsonl")
 
 app = FastAPI(
     title=f"{'Enterprise' if EDITION == 'enterprise' else 'Open'} Intelligence Connect (MCP Hub)",
+    description="MCP-Hub mit Standard-Tools — Teil der Open Intelligence Plattform.",
     version="1.0.0",
 )
+
+_WORDMARK_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" role="img" aria-label="Open Intelligence" style="height:28px;width:auto">'
+    '<text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, \'Helvetica Neue\', Arial, sans-serif" '
+    'font-size="28" font-weight="600" letter-spacing="-0.56" fill="#1D1D1F">Open Intelligence</text></svg>'
+)
+
+
+def _landing_page(name: str, subline: str) -> str:
+    """Statische brandierte Startseite (Brand-Book: Weiß, #1D1D1F, Akzent #0071E3, System-Sans)."""
+    return f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{name}</title>
+<style>
+  body {{ margin:0; background:#FFFFFF; color:#1D1D1F;
+         font-family:-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif; }}
+  main {{ min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:2rem; }}
+  h1 {{ font-size:1.5rem; font-weight:600; letter-spacing:-0.02em; margin:0.5rem 0 0; }}
+  p {{ color:#6E6E73; margin:0; }}
+  nav {{ margin-top:1.5rem; display:flex; gap:2rem; }}
+  a {{ color:#0071E3; text-decoration:none; font-weight:500; }}
+  a:hover {{ text-decoration:underline; }}
+</style>
+</head>
+<body>
+<main>
+  {_WORDMARK_SVG}
+  <h1>{name}</h1>
+  <p>{subline}</p>
+  <nav><a href="/docs">API-Dokumentation</a><a href="/health">Status</a></nav>
+</main>
+</body>
+</html>"""
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def landing() -> str:
+    return _landing_page(
+        f"{'Enterprise' if EDITION == 'enterprise' else 'Open'} Intelligence Connect",
+        "MCP-Hub & kuratierte Tools.",
+    )
 
 # Werkzeuge, die in Enterprise Intelligence zwingend ein Freigabe-Token verlangen
 APPROVAL_REQUIRED_TOOLS = {"erp_create_booking", "mail_send_external"}
