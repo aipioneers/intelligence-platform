@@ -1,0 +1,44 @@
+{
+  "realm": "enterprise-intelligence",
+  "enabled": true,
+  "displayName": "Enterprise Intelligence SSO",
+  "roles": {
+    "realm": [
+      { "name": "ei-admin", "description": "Plattform-Administrator" },
+      { "name": "ei-manager", "description": "Fachbereichs- & Freigabe-Rolle" },
+      { "name": "ei-user", "description": "Standard-Mitarbeiter" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ei-chat",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "ei-chat-local-secret",
+      "redirectUris": ["http://localhost:3080/*"],
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "ei-workforce",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "ei-workforce-local-secret",
+      "redirectUris": ["http://localhost:3100/*"],
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "demo-admin",
+      "enabled": true,
+      "email": "admin@enterprise-intelligence.local",
+      "firstName": "Enterprise",
+      "lastName": "Admin",
+      "credentials": [
+        { "type": "password", "value": "Enterprise2026!", "temporary": false }
+      ],
+      "realmRoles": ["ei-admin", "ei-manager", "ei-user"]
+    }
+  ]
+}
+

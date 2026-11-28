@@ -1,0 +1,235 @@
+name: intelligence-platform
+
+networks:
+  intelligence-net:
+    driver: bridge
+
+volumes:
+  pg_data:
+  qdrant_data:
+  mongo_data:
+  ollama_data:
+  audit_data:
+  grafana_data:
+
+services:
+  # ============================================================
+  # BASIS-DATENSCHICHT (Open + Enterprise)
+  # ============================================================
+  postgres:
+    image: pgvector/pgvector:pg16
+    profiles: ["open", "enterprise"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-intelligence}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-intelligence_secret_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-intelligence}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-intelligence}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [intelligence-net]
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    profiles: ["open", "enterprise"]
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports:
+      - "6333:6333"
+    networks: [intelligence-net]
+
+  mongodb:
+    image: mongo:7
+    profiles: ["open", "enterprise"]
+    volumes:
+      - mongo_data:/data/db
+    networks: [intelligence-net]
+
+  # ============================================================
+  # PRODUKT 6: ENGINE (Ollama lokal | vLLM optional mit --profile gpu)
+  # ============================================================
+  engine-ollama:
+    image: ollama/ollama:latest
+    profiles: ["open", "enterprise"]
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks: [intelligence-net]
+
+  engine-vllm:
+    image: vllm/vllm-openai:latest
+    profiles: ["gpu"]
+    command: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks: [intelligence-net]
+
+  # ============================================================
+  # PRODUKT 1: GATEWAY (LiteLLM MIT-Clean Build)
+  # ============================================================
+  gateway:
+    build:
+      context: ./gateway
+    profiles: ["open", "enterprise"]
+    environment:
+      GATEWAY_MASTER_KEY: ${GATEWAY_MASTER_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+    volumes:
+      - ./gateway/config.${EDITION:-open}.yaml:/app/config.yaml:ro
+    ports:
+      - "4000:4000"
+    depends_on:
+      - engine-ollama
+    networks: [intelligence-net]
+
+  # ============================================================
+  # PRODUKT 2: WORKFORCE (Paperclip MIT White-Label)
+  # ============================================================
+  workforce:
+    build:
+      context: ./workforce
+      args:
+        WORKFORCE_REPO: ${WORKFORCE_REPO:-https://github.com/paperclipai/paperclip.git}
+        WORKFORCE_REF: ${WORKFORCE_REF:-main}
+        BRAND_NAME: "${BRAND_NAME:-Open Intelligence} Workforce"
+    profiles: ["open", "enterprise"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-intelligence}:${POSTGRES_PASSWORD:-intelligence_secret_pw}@postgres:5432/${POSTGRES_DB:-intelligence}
+      OPENAI_BASE_URL: http://gateway:4000/v1
+      OPENAI_API_KEY: ${GATEWAY_MASTER_KEY}
+      MCP_HUB_URL: http://connect:8002/mcp
+      APP_BRAND_NAME: "${BRAND_NAME:-Open Intelligence} Workforce"
+    ports:
+      - "3100:3100"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+    networks: [intelligence-net]
+
+  # ============================================================
+  # PRODUKT 3: CHAT (LibreChat MIT)
+  # ============================================================
+  chat:
+    image: ghcr.io/danny-avila/librechat:latest
+    profiles: ["open", "enterprise"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3080
+      MONGO_URI: mongodb://mongodb:27017/LibreChat
+      APP_TITLE: "${BRAND_NAME:-Open Intelligence} Chat"
+      GATEWAY_MASTER_KEY: ${GATEWAY_MASTER_KEY}
+      CREDS_KEY: ${CREDS_KEY}
+      CREDS_IV: ${CREDS_IV}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      ALLOW_REGISTRATION: "true"
+      ENDPOINTS: custom
+      CONFIG_PATH: /app/librechat.yaml
+    volumes:
+      - ./chat/librechat.yaml:/app/librechat.yaml:ro
+    ports:
+      - "3080:3080"
+    depends_on:
+      - mongodb
+      - gateway
+    networks: [intelligence-net]
+
+  # ============================================================
+  # PRODUKT 4: KNOWLEDGE (RAG + Enterprise RBAC)
+  # ============================================================
+  knowledge:
+    build:
+      context: ./knowledge
+    profiles: ["open", "enterprise"]
+    environment:
+      EDITION: ${EDITION:-open}
+      QDRANT_URL: http://qdrant:6333
+    ports:
+      - "8001:8001"
+    depends_on:
+      - qdrant
+    networks: [intelligence-net]
+
+  # ============================================================
+  # PRODUKT 5: CONNECT (MCP Hub + Enterprise Policy & Audit)
+  # ============================================================
+  connect:
+    build:
+      context: ./connect
+    profiles: ["open", "enterprise"]
+    environment:
+      EDITION: ${EDITION:-open}
+      KNOWLEDGE_URL: http://knowledge:8001
+      GUARD_URL: http://ei-guard:8003
+    volumes:
+      - audit_data:/data/audit
+    ports:
+      - "8002:8002"
+    depends_on:
+      - knowledge
+    networks: [intelligence-net]
+
+  # ============================================================
+  # ENTERPRISE QUERSCHNITT (Nur mit --profile enterprise)
+  # ============================================================
+  ei-guard:
+    build:
+      context: ./enterprise/guard
+    profiles: ["enterprise"]
+    ports:
+      - "8003:8003"
+    networks: [intelligence-net]
+
+  ei-identity:
+    image: quay.io/keycloak/keycloak:26.0
+    profiles: ["enterprise"]
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin_change_me}
+    volumes:
+      - ./enterprise/keycloak/realm-ei.json:/opt/keycloak/data/import/realm-ei.json:ro
+    ports:
+      - "8080:8080"
+    networks: [intelligence-net]
+
+  ei-prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["enterprise"]
+    volumes:
+      - ./enterprise/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    networks: [intelligence-net]
+
+  ei-grafana:
+    image: grafana/grafana:11.3.1
+    profiles: ["enterprise"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin_change_me}
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3001:3000"
+    depends_on:
+      - ei-prometheus
+    networks: [intelligence-net]
+

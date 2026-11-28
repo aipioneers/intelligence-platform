@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "ei-gateway"
+    static_configs:
+      - targets: ["gateway:4000"]
+
+  - job_name: "ei-knowledge"
+    static_configs:
+      - targets: ["knowledge:8001"]
+
+  - job_name: "ei-connect"
+    static_configs:
+      - targets: ["connect:8002"]
+

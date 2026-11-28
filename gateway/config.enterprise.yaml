@@ -1,0 +1,32 @@
+model_list:
+  - model_name: ei-sovereign-local
+    litellm_params:
+      model: ollama/qwen2.5:3b
+      api_base: http://engine-ollama:11434
+
+  - model_name: ei-cloud-fast
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: ei-cloud-reasoning
+    litellm_params:
+      model: anthropic/claude-3-5-sonnet-latest
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+router_settings:
+  routing_strategy: simple-shuffle
+  fallbacks:
+    - {"ei-cloud-fast": ["ei-sovereign-local"]}
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 120
+  num_retries: 2
+  callbacks: ["prometheus"]
+  redact_user_api_key_info: true
+
+general_settings:
+  master_key: os.environ/GATEWAY_MASTER_KEY
+  alerting_threshold: 30
+
