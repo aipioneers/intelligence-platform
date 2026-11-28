@@ -1,0 +1,28 @@
+{
+  "source": "content/ops/brand/brand-book.md (AI Pioneers, Clause 7)",
+  "tokens": {
+    "bg": "#FFFFFF",
+    "bgSecondary": "#FAFAFA",
+    "fg": "#1D1D1F",
+    "fgSecondary": "#6E6E73",
+    "fgTertiary": "#86868B",
+    "border": "#D2D2D7",
+    "borderLight": "#E8E8ED",
+    "accent": "#0071E3"
+  },
+  "librechatEnv": {
+    "REACT_APP_THEME_TEXT_PRIMARY": "29 29 31",
+    "REACT_APP_THEME_TEXT_SECONDARY": "110 110 115",
+    "REACT_APP_THEME_TEXT_TERTIARY": "134 134 139",
+    "REACT_APP_THEME_SURFACE_PRIMARY": "255 255 255",
+    "REACT_APP_THEME_SURFACE_SECONDARY": "250 250 250",
+    "REACT_APP_THEME_SURFACE_TERTIARY": "250 250 250",
+    "REACT_APP_THEME_BORDER_MEDIUM": "210 210 215",
+    "REACT_APP_THEME_BORDER_LIGHT": "232 232 237",
+    "REACT_APP_THEME_BRAND_PURPLE": "0 113 227",
+    "REACT_APP_THEME_SURFACE_SUBMIT": "0 113 227",
+    "REACT_APP_THEME_SURFACE_SUBMIT_HOVER": "0 100 202",
+    "REACT_APP_THEME_HEADER_PRIMARY": "255 255 255",
+    "REACT_APP_THEME_HEADER_HOVER": "250 250 250"
+  }
+}
