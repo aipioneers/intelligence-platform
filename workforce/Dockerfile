@@ -1,7 +1,7 @@
 FROM node:22-slim
 
 ARG WORKFORCE_REPO=https://github.com/paperclipai/paperclip.git
-ARG WORKFORCE_REF=main
+ARG WORKFORCE_REF=master
 ARG BRAND_NAME="Open Intelligence Workforce"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

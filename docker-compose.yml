@@ -105,7 +105,7 @@ services:
       context: ./workforce
       args:
         WORKFORCE_REPO: ${WORKFORCE_REPO:-https://github.com/paperclipai/paperclip.git}
-        WORKFORCE_REF: ${WORKFORCE_REF:-main}
+        WORKFORCE_REF: ${WORKFORCE_REF:-master}
         BRAND_NAME: "${BRAND_NAME:-Open Intelligence} Workforce"
     profiles: ["open", "enterprise"]
     environment:
