@@ -25,12 +25,14 @@ Optional mit NVIDIA-GPU-Inferenz (vLLM): `./start.sh open --gpu`.
 
 Konfiguration über `.env` (aus `.env.example` kopiert; `start.sh` macht das automatisch). Cloud-LLM-Keys leer lassen = 100 % lokaler Betrieb mit Ollama.
 
+**Lokale Port-Mappings (Abweichung von der Produktspec):** Auf Maschinen mit laufenden lokalen Diensten sind drei Host-Ports verschoben — die interne Container-Topologie bleibt unverändert: Postgres `5432→15432`, Ollama `11434→11435`, Workforce `3100→3103`. Auf freien Maschinen können die Mappings in `docker-compose.yml` zurückgesetzt werden.
+
 ## Endpunkte
 
 | Dienst | Port | Edition |
 |--------|------|---------|
 | Gateway (LiteLLM) | http://localhost:4000 | OI + EI |
-| Workforce (Paperclip) | http://localhost:3100 | OI + EI |
+| Workforce (Paperclip) | http://localhost:3103 | OI + EI |
 | Chat (LibreChat) | http://localhost:3080 | OI + EI |
 | Knowledge API (Swagger) | http://localhost:8001/docs | OI + EI |
 | Connect MCP-Hub | http://localhost:8002/docs | OI + EI |

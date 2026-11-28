@@ -50,7 +50,7 @@ docker compose exec -T engine-ollama ollama pull "${MODEL}" || true
 echo ""
 echo "Alle Container gestartet! Endpunkte:"
 echo "  - Gateway (LiteLLM MIT):    http://localhost:4000"
-echo "  - Workforce (Paperclip):    http://localhost:3100"
+echo "  - Workforce (Paperclip):    http://localhost:3103"
 echo "  - Chat (LibreChat):         http://localhost:3080"
 echo "  - Knowledge API (Swagger):  http://localhost:8001/docs"
 echo "  - Connect MCP-Hub:          http://localhost:8002/docs"
