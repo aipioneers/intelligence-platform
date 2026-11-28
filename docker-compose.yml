@@ -162,11 +162,13 @@ services:
       REACT_APP_THEME_HEADER_HOVER: "250 250 250"
     volumes:
       - ./chat/librechat.yaml:/app/librechat.yaml:ro
-      # Branding-Assets (einzelne Dateien, unhasht im Image v0.8.7)
-      - ./brand/chat/logo.svg:/app/client/dist/assets/logo.svg:ro
-      - ./brand/chat/favicon-16x16.png:/app/client/dist/assets/favicon-16x16.png:ro
-      - ./brand/chat/favicon-32x32.png:/app/client/dist/assets/favicon-32x32.png:ro
-      - ./brand/chat/apple-touch-icon-180x180.png:/app/client/dist/assets/apple-touch-icon-180x180.png:ro
+      # Branding-Assets (einzelne Dateien, unhasht im Image v0.8.7;
+      # Assets werden aus client/public/assets/ serviert, HTML+Manifest aus client/dist/)
+      - ./brand/chat/logo.svg:/app/client/public/assets/logo.svg:ro
+      - ./brand/chat/favicon-16x16.png:/app/client/public/assets/favicon-16x16.png:ro
+      - ./brand/chat/favicon-32x32.png:/app/client/public/assets/favicon-32x32.png:ro
+      - ./brand/chat/apple-touch-icon-180x180.png:/app/client/public/assets/apple-touch-icon-180x180.png:ro
+      - ./brand/chat/index.html:/app/client/dist/index.html:ro
       - ./brand/chat/manifest.webmanifest:/app/client/dist/manifest.webmanifest:ro
     ports:
       - "3080:3080"
