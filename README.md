@@ -31,16 +31,31 @@ Konfiguration über `.env` (aus `.env.example` kopiert; `start.sh` macht das aut
 
 | Dienst | Port | Edition |
 |--------|------|---------|
-| Gateway (LiteLLM) | http://localhost:4000 | OI + EI |
-| Workforce (Paperclip) | http://localhost:3103 | OI + EI |
-| Chat (LibreChat) | http://localhost:3080 | OI + EI |
-| Knowledge API (Swagger) | http://localhost:8001/docs | OI + EI |
-| Connect MCP-Hub | http://localhost:8002/docs | OI + EI |
-| Engine (Ollama) | http://localhost:11434 | OI + EI |
-| EI Guard (PII Proxy) | http://localhost:8003/docs | nur EI |
-| EI Identity (Keycloak) | http://localhost:8080 (admin / admin_change_me) | nur EI |
-| EI Observe (Prometheus) | http://localhost:9090 | nur EI |
-| EI Observe (Grafana) | http://localhost:3001 (admin / admin_change_me) | nur EI |
+| Open Intelligence Gateway | http://localhost:4000 | OI + EI |
+| Open Intelligence Workforce | http://localhost:3103 | OI + EI |
+| Open Intelligence Chat | http://localhost:3080 | OI + EI |
+| Open Intelligence Knowledge | http://localhost:8001/docs | OI + EI |
+| Open Intelligence Connect | http://localhost:8002/docs | OI + EI |
+| Open Intelligence Engine | http://localhost:11435 | OI + EI |
+| Enterprise Intelligence Guard (PII Proxy) | http://localhost:8003/docs | nur EI |
+| Enterprise Intelligence Identity (Keycloak) | http://localhost:8080 (admin / admin_change_me) | nur EI |
+| Enterprise Intelligence Observe (Prometheus) | http://localhost:9090 | nur EI |
+| Enterprise Intelligence Observe (Grafana) | http://localhost:3001 (admin / admin_change_me) | nur EI |
+
+## Branding
+
+Alle kunden sichtbaren Oberflächen tragen das „Open Intelligence“-Branding nach dem AI-Pioneers-Brand-Book (Weiß, `#1D1D1F`, Akzent `#0071E3`, System-Sans).
+
+- **Brand-Kit:** `brand/` — Wortmarken-SVGs (`wordmark-light.svg`, `wordmark-dark.svg`), Favicon-Sets (`brand/favicons/`), Theme-Tokens (`brand/theme.json`), Chat-Assets (`brand/chat/`).
+- **Chat:** Assets per Single-File-Bind-Mounts über das gepinnte LibreChat-Image `v0.8.7` gelegt; Theme-Farben via `REACT_APP_THEME_*`-Env (RGB-Tripletts aus `theme.json`).
+- **Workforce:** kuratiertes White-Label-Overlay `brand/overlay.sh` (UI-Chrome: Titel, Login-Lockup, Erststart-, Einladungs- und Fehlerseiten, Webmanifest, Favicons; Vendor-Links auf dieses Repo umgeleitet). Agent-Prompts und technische Subsystem-Namen bleiben unverändert. Bei Paperclip-Upstream-Updates das Overlay neu prüfen — es bricht bei Drift sichtbar im Build.
+- **Knowledge & Connect:** brandierte Landing-Pages auf `/` (im Code inline, keine externen Ressourcen).
+
+## Limitationen
+
+- **Gateway-Admin-UI:** LiteLLM 1.81 bietet keine Branding-API — `/ui` und die Swagger-Seite auf `/` bleiben LiteLLM-Standard. Die API selbst und die Modell-Aliase sind kundenneutral.
+- **Workforce-Upstream-Doku:** https://docs.paperclip.ing (Vendor-Links sind aus der UI entfernt; funktionaler Deep-Link in Warnhinweisen bleibt).
+- **Engine:** Ollama hat kein UI.
 
 Nach dem Start `./verify_stack.sh <edition>` ausführen — sie testet Health-Checks, Knowledge-Ingest, MCP-Tool-Calls und (in EI) PII-Guard, Policy-Gate sowie die Hash-verkettete Audit-Kette Ende-zu-Ende.
 
