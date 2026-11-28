@@ -44,4 +44,6 @@ Konfiguration über `.env` (aus `.env.example` kopiert; `start.sh` macht das aut
 
 Nach dem Start `./verify_stack.sh <edition>` ausführen — sie testet Health-Checks, Knowledge-Ingest, MCP-Tool-Calls und (in EI) PII-Guard, Policy-Gate sowie die Hash-verkettete Audit-Kette Ende-zu-Ende.
 
+**Workforce-Erststart:** Die Workforce läuft im offiziellen `authenticated/private`-Modus (Login-Pflicht, LAN-Zugriff). Beim allerersten Start http://localhost:3103 im Browser öffnen und das Setup abschließen (Instanz-Claim/Benutzeranlage). Der Zustand liegt persistent im Docker-Volume `paperclip_data` (`/paperclip`).
+
 Produktspec: `content/docs/product-specs/intelligence-platform.md` im aipioneers-Monorepo.

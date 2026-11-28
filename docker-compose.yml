@@ -11,6 +11,7 @@ volumes:
   ollama_data:
   audit_data:
   grafana_data:
+  paperclip_data:
 
 services:
   # ============================================================
@@ -114,8 +115,11 @@ services:
       OPENAI_API_KEY: ${GATEWAY_MASTER_KEY}
       MCP_HUB_URL: http://connect:8002/mcp
       APP_BRAND_NAME: "${BRAND_NAME:-Open Intelligence} Workforce"
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET muss in .env gesetzt sein}
     ports:
       - "3103:3100"
+    volumes:
+      - paperclip_data:/paperclip
     depends_on:
       postgres:
         condition: service_healthy
