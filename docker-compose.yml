@@ -102,19 +102,16 @@ services:
   # PRODUKT 2: WORKFORCE (Paperclip MIT White-Label)
   # ============================================================
   workforce:
-    build:
-      context: ./workforce
-      args:
-        WORKFORCE_REPO: ${WORKFORCE_REPO:-https://github.com/paperclipai/paperclip.git}
-        WORKFORCE_REF: ${WORKFORCE_REF:-master}
-        BRAND_NAME: "${BRAND_NAME:-Open Intelligence} Workforce"
+    # Image wird von workforce/build.sh erzeugt (zweistufig: BuildKit-Install +
+    # Container-Runtime-Build via docker commit). start.sh prüft die Frische
+    # (Labels OI_UPSTREAM_COMMIT/OI_OVERLAY_MD5) und triggert den Build.
+    image: intelligence-platform-workforce:latest
     profiles: ["open", "enterprise"]
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-intelligence}:${POSTGRES_PASSWORD:-intelligence_secret_pw}@postgres:5432/${POSTGRES_DB:-intelligence}
       OPENAI_BASE_URL: http://gateway:4000/v1
       OPENAI_API_KEY: ${GATEWAY_MASTER_KEY}
       MCP_HUB_URL: http://connect:8002/mcp
-      APP_BRAND_NAME: "${BRAND_NAME:-Open Intelligence} Workforce"
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET muss in .env gesetzt sein}
     ports:
       - "3103:3100"

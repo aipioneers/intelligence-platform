@@ -48,13 +48,13 @@ Alle kunden sichtbaren Oberflächen tragen das „Open Intelligence“-Branding 
 
 - **Brand-Kit:** `brand/` — Wortmarken-SVGs (`wordmark-light.svg`, `wordmark-dark.svg`), Favicon-Sets (`brand/favicons/`), Theme-Tokens (`brand/theme.json`), Chat-Assets (`brand/chat/`).
 - **Chat:** Assets per Single-File-Bind-Mounts über das gepinnte LibreChat-Image `v0.8.7` gelegt; Theme-Farben via `REACT_APP_THEME_*`-Env (RGB-Tripletts aus `theme.json`).
-- **Workforce:** kuratiertes White-Label-Overlay `brand/overlay.sh` (UI-Chrome: Titel, Login-Lockup, Erststart-, Einladungs- und Fehlerseiten, Webmanifest, Favicons; Vendor-Links auf dieses Repo umgeleitet). Agent-Prompts und technische Subsystem-Namen bleiben unverändert. Bei Paperclip-Upstream-Updates das Overlay neu prüfen — es bricht bei Drift sichtbar im Build.
+- **Workforce:** White-Label-Overlay `brand/overlay.sh` — kuratierte Einträge für die Kern-Sichtflächen (Titel, Login-Lockup, Erststart-, Einladungs- und Fehlerseiten, Webmanifest, Favicons, Vendor-Links → dieses Repo) plus globaler Prose-Pass, der das Standalone-Wort „Paperclip“ in allen UI-Quellen ersetzt. Ausgenommen (funktionale Referenzen): Code-Identifikatoren, Header (`X-Paperclip-*`), Protokoll-Marker, Vendor-/Subsystem-Namen („Paperclip Cloud“, „Paperclip Runner“, „Paperclip Sandbox“). Bei Paperclip-Upstream-Updates das Overlay neu prüfen — es bricht bei Drift sichtbar im Build.
 - **Knowledge & Connect:** brandierte Landing-Pages auf `/` (im Code inline, keine externen Ressourcen).
 
 ## Limitationen
 
 - **Gateway-Admin-UI:** LiteLLM 1.81 bietet keine Branding-API — `/ui` und die Swagger-Seite auf `/` bleiben LiteLLM-Standard. Die API selbst und die Modell-Aliase sind kundenneutral.
-- **Workforce-Upstream-Doku:** https://docs.paperclip.ing (Vendor-Links sind aus der UI entfernt; funktionaler Deep-Link in Warnhinweisen bleibt).
+- **Workforce-Residuen:** Das Overlay ersetzt „Paperclip“ in UI-Texten konservativ (nur String-Literale und reine JSX-Textknoten; Code-Positionen bleiben unangetastet). Verbleiben deshalb: Vendor-/Subsystem-Namen („Paperclip Cloud“/„Runner“/„Sandbox“/„Notebook“/„Labs“ — reale Upstream-Komponenten), Protokoll-Marker (`[Paperclip application notification]`, `X-Paperclip-*`-Header), MCP-Tool-Namen/-Beschreibungen (`paperclipMe`, `paperclipApiRequest` — Protokoll-Identifikatoren), Code-Identifikatoren sowie vereinzelt Prose in tiefen Admin-Flows (Secrets, SSH-Keys, Org-Anbindung) und auf der Agent-Detail-Seite (Parser-Edge-Cases). Upstream-Doku: https://docs.paperclip.ing.
 - **Engine:** Ollama hat kein UI.
 
 Nach dem Start `./verify_stack.sh <edition>` ausführen — sie testet Health-Checks, Knowledge-Ingest, MCP-Tool-Calls und (in EI) PII-Guard, Policy-Gate sowie die Hash-verkettete Audit-Kette Ende-zu-Ende.
