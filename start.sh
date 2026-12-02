@@ -13,12 +13,12 @@ source .env
 case "$MODE" in
   open)
     export EDITION="open"
-    export BRAND_NAME="Open Intelligence"
+    export BRAND_NAME="Pioneers: Open Intelligence"
     PROFILE_ARGS="--profile open"
     ;;
   enterprise)
     export EDITION="enterprise"
-    export BRAND_NAME="Enterprise Intelligence"
+    export BRAND_NAME="Pioneers: Enterprise Intelligence"
     PROFILE_ARGS="--profile enterprise"
     ;;
   down)
@@ -75,17 +75,17 @@ docker compose exec -T engine-ollama ollama pull "${MODEL}" || true
 
 echo ""
 echo "Alle Container gestartet! Endpunkte:"
-echo "  - Open Intelligence Gateway:    http://localhost:4000"
-echo "  - Open Intelligence Workforce:  http://localhost:3103"
-echo "  - Open Intelligence Chat:       http://localhost:3080"
-echo "  - Open Intelligence Knowledge:  http://localhost:8001/docs"
-echo "  - Open Intelligence Connect:    http://localhost:8002/docs"
-echo "  - Open Intelligence Engine:     localhost:11435 (Ollama, kein UI)"
+echo "  - ${BRAND_NAME} Gateway:    http://localhost:4000"
+echo "  - ${BRAND_NAME} Workforce:  http://localhost:3103"
+echo "  - ${BRAND_NAME} Chat:       http://localhost:3080"
+echo "  - ${BRAND_NAME} Knowledge:  http://localhost:8001/docs"
+echo "  - ${BRAND_NAME} Connect:    http://localhost:8002/docs"
+echo "  - ${BRAND_NAME} Engine:     localhost:11435 (Ollama, kein UI)"
 if [[ "$MODE" == "enterprise" ]]; then
-  echo "  - Enterprise Intelligence Guard (PII Proxy):    http://localhost:8003/docs"
-  echo "  - Enterprise Intelligence Identity (Keycloak):  http://localhost:8080  (admin / admin_change_me)"
-  echo "  - Enterprise Intelligence Observe (Prometheus): http://localhost:9090"
-  echo "  - Enterprise Intelligence Observe (Grafana):    http://localhost:3001  (admin / admin_change_me)"
+  echo "  - ${BRAND_NAME} Guard (PII Proxy):    http://localhost:8003/docs"
+  echo "  - ${BRAND_NAME} Identity (Keycloak):  http://localhost:8080  (admin / admin_change_me)"
+  echo "  - ${BRAND_NAME} Observe (Prometheus): http://localhost:9090"
+  echo "  - ${BRAND_NAME} Observe (Grafana): http://localhost:3001  (admin / admin_change_me)"
 fi
 echo ""
 echo "Führe jetzt './verify_stack.sh ${MODE}' aus, um alle Dienste Ende-zu-Ende zu testen."

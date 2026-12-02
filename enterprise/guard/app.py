@@ -4,7 +4,7 @@ from typing import List
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-app = FastAPI(title="Enterprise Intelligence Guard (PII & Policy)", version="1.0.0")
+app = FastAPI(title="Pioneers: Enterprise Intelligence Guard (PII & Policy)", version="1.0.0")
 
 PATTERNS = [
     ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b")),

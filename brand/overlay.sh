@@ -14,57 +14,57 @@ replace() { # replace <datei> <alt> <neu>
 }
 
 # ---------------------------------------------------------------- index.html
-replace ui/index.html "<title>Paperclip</title>" "<title>Open Intelligence Workforce</title>"
-replace ui/index.html 'content="Paperclip"' 'content="Open Intelligence Workforce"'
-replace ui/index.html "Paperclip couldn’t start" "Open Intelligence Workforce couldn’t start"
+replace ui/index.html "<title>Paperclip</title>" "<title>Pioneers: Open Intelligence Workforce</title>"
+replace ui/index.html 'content="Paperclip"' 'content="Pioneers: Open Intelligence Workforce"'
+replace ui/index.html "Paperclip couldn’t start" "Pioneers: Open Intelligence Workforce couldn’t start"
 
 # ---------------------------------------------------------------- Auth / Login
-replace ui/src/pages/Auth.tsx "Sign in to Paperclip" "Sign in to Open Intelligence Workforce"
-replace ui/src/pages/Auth.tsx "Create your Paperclip account" "Create your Open Intelligence Workforce account"
+replace ui/src/pages/Auth.tsx "Sign in to Paperclip" "Sign in to Pioneers: Open Intelligence Workforce"
+replace ui/src/pages/Auth.tsx "Create your Paperclip account" "Create your Pioneers: Open Intelligence Workforce account"
 
 # ---------------------------------------------------------------- Erststart (Bootstrap)
-replace ui/src/components/BootstrapPendingPage.tsx "Check your Paperclip startup logs" "Check your Open Intelligence Workforce startup logs"
-replace ui/src/components/BootstrapPendingPage.tsx "the host that runs Paperclip to print" "the host that runs Open Intelligence Workforce to print"
-replace ui/src/components/BootstrapPendingPage.tsx "This Paperclip is waiting on its first admin" "This Open Intelligence Workforce is waiting on its first admin"
-replace ui/src/components/BootstrapPendingPage.tsx "Finish setting up this Paperclip" "Finish setting up this Open Intelligence Workforce"
-replace ui/src/components/BootstrapPendingPage.tsx "create your Paperclip account to become the first" "create your Open Intelligence Workforce account to become the first"
+replace ui/src/components/BootstrapPendingPage.tsx "Check your Paperclip startup logs" "Check your Pioneers: Open Intelligence Workforce startup logs"
+replace ui/src/components/BootstrapPendingPage.tsx "the host that runs Paperclip to print" "the host that runs Pioneers: Open Intelligence Workforce to print"
+replace ui/src/components/BootstrapPendingPage.tsx "This Paperclip is waiting on its first admin" "This Pioneers: Open Intelligence Workforce is waiting on its first admin"
+replace ui/src/components/BootstrapPendingPage.tsx "Finish setting up this Paperclip" "Finish setting up this Pioneers: Open Intelligence Workforce"
+replace ui/src/components/BootstrapPendingPage.tsx "create your Paperclip account to become the first" "create your Pioneers: Open Intelligence Workforce account to become the first"
 
 # ---------------------------------------------------------------- Dashboard
-replace ui/src/pages/Dashboard.tsx "Welcome to Paperclip. Set up your first organization and agent to get started." "Welcome to Open Intelligence Workforce. Set up your first organization and agent to get started."
+replace ui/src/pages/Dashboard.tsx "Welcome to Paperclip. Set up your first organization and agent to get started." "Welcome to Pioneers: Open Intelligence Workforce. Set up your first organization and agent to get started."
 
 # ---------------------------------------------------------------- Einladungen
-replace ui/src/pages/InviteLanding.tsx "existing Paperclip account" "existing Open Intelligence Workforce account"
+replace ui/src/pages/InviteLanding.tsx "existing Paperclip account" "existing Pioneers: Open Intelligence Workforce account"
 replace ui/src/pages/InviteLanding.tsx "this Paperclip company" "this company"
-replace ui/src/pages/InviteLanding.tsx "invited to join Paperclip" "invited to join Open Intelligence Workforce"
-replace ui/src/pages/InviteLanding.tsx '"Set up Paperclip"' '"Set up Open Intelligence Workforce"'
-replace ui/src/pages/InviteLanding.tsx "Create your Paperclip account first" "Create your Open Intelligence Workforce account first"
-replace ui/src/pages/InviteLanding.tsx '"Paperclip board"' '"Open Intelligence Workforce"'
-replace ui/src/pages/InviteLanding.tsx "Start with a Paperclip account" "Start with an Open Intelligence Workforce account"
-replace ui/src/pages/InviteLanding.tsx "Use the Paperclip account that already matches" "Use the Open Intelligence Workforce account that already matches"
+replace ui/src/pages/InviteLanding.tsx "invited to join Paperclip" "invited to join Pioneers: Open Intelligence Workforce"
+replace ui/src/pages/InviteLanding.tsx '"Set up Paperclip"' '"Set up Pioneers: Open Intelligence Workforce"'
+replace ui/src/pages/InviteLanding.tsx "Create your Paperclip account first" "Create your Pioneers: Open Intelligence Workforce account first"
+replace ui/src/pages/InviteLanding.tsx '"Paperclip board"' '"Pioneers: Open Intelligence Workforce"'
+replace ui/src/pages/InviteLanding.tsx "Start with a Paperclip account" "Start with a Pioneers: Open Intelligence Workforce account"
+replace ui/src/pages/InviteLanding.tsx "Use the Paperclip account that already matches" "Use the Pioneers: Open Intelligence Workforce account that already matches"
 replace ui/src/pages/InviteLanding.tsx "lands on the right Paperclip user" "lands on the right user"
-replace ui/src/pages/InviteLanding.tsx "finish setting up Paperclip" "finish setting up Open Intelligence Workforce"
+replace ui/src/pages/InviteLanding.tsx "finish setting up Paperclip" "finish setting up Pioneers: Open Intelligence Workforce"
 
 # ---------------------------------------------------------------- Weitere Sichtflächen
-replace ui/src/components/CloudSignIn.tsx "Sign in to Paperclip Cloud" "Sign in to Open Intelligence Workforce"
-replace ui/src/pages/InviteUxLab.tsx "Sign in to Paperclip" "Sign in to Open Intelligence Workforce"
-replace ui/src/pages/InviteUxLab.tsx "Create your Paperclip account" "Create your Open Intelligence Workforce account"
-replace ui/src/pages/apps/chat/SlackIdentityStep.tsx "Sign in to Paperclip to link your Slack account" "Sign in to Open Intelligence Workforce to link your Slack account"
-replace ui/src/components/AnalyticsConsentBanner.tsx "Paperclip uses analytics and session recordings to improve the product." "Open Intelligence Workforce uses analytics and session recordings to improve the product."
-replace ui/src/components/new-agent/ExternalAgentInviteContent.tsx "Paired with Paperclip" "Paired with Open Intelligence Workforce"
-replace ui/src/components/new-agent/ExternalAgentInviteContent.tsx "Paperclip authorized the scoped Muse agent connection." "Open Intelligence Workforce authorized the scoped Muse agent connection."
+replace ui/src/components/CloudSignIn.tsx "Sign in to Paperclip Cloud" "Sign in to Pioneers: Open Intelligence Workforce"
+replace ui/src/pages/InviteUxLab.tsx "Sign in to Paperclip" "Sign in to Pioneers: Open Intelligence Workforce"
+replace ui/src/pages/InviteUxLab.tsx "Create your Paperclip account" "Create your Pioneers: Open Intelligence Workforce account"
+replace ui/src/pages/apps/chat/SlackIdentityStep.tsx "Sign in to Paperclip to link your Slack account" "Sign in to Pioneers: Open Intelligence Workforce to link your Slack account"
+replace ui/src/components/AnalyticsConsentBanner.tsx "Paperclip uses analytics and session recordings to improve the product." "Pioneers: Open Intelligence Workforce uses analytics and session recordings to improve the product."
+replace ui/src/components/new-agent/ExternalAgentInviteContent.tsx "Paired with Paperclip" "Paired with Pioneers: Open Intelligence Workforce"
+replace ui/src/components/new-agent/ExternalAgentInviteContent.tsx "Paperclip authorized the scoped Muse agent connection." "Pioneers: Open Intelligence Workforce authorized the scoped Muse agent connection."
 replace ui/src/components/task-chat/tool-taxonomy.ts '"paperclip_read", "Paperclip read", "Paperclip reads"' '"paperclip_read", "Workforce read", "Workforce reads"'
-replace ui/src/features/connections/AwsRoleSetup.tsx "This Paperclip instance's address includes a port" "This Open Intelligence Workforce instance's address includes a port"
-replace ui/src/features/connections/MachineSignInSetup.tsx "shows for the Paperclip client." "shows for the Open Intelligence Workforce client."
-replace ui/src/pages/apps/app-detail/PermissionsPanel.tsx "Paperclip classified this action as" "Open Intelligence Workforce classified this action as"
-replace ui/src/components/CloudAccessGate.tsx "this Paperclip instance." "this Open Intelligence Workforce instance."
-replace ui/src/features/connections/ConnectionSetupFlow.tsx "Register Paperclip's callback URI in" "Register the Open Intelligence Workforce callback URI in"
-replace ui/src/pages/InstanceGeneralSettings.tsx "Sign out of this Paperclip instance." "Sign out of this Open Intelligence Workforce instance."
-replace ui/src/pages/apps/chat/ChatEndpointSetup.tsx "Configure a public HTTPS URL for this Paperclip instance before" "Configure a public HTTPS URL for this Open Intelligence Workforce instance before"
+replace ui/src/features/connections/AwsRoleSetup.tsx "This Paperclip instance's address includes a port" "This Pioneers: Open Intelligence Workforce instance's address includes a port"
+replace ui/src/features/connections/MachineSignInSetup.tsx "shows for the Paperclip client." "shows for the Pioneers: Open Intelligence Workforce client."
+replace ui/src/pages/apps/app-detail/PermissionsPanel.tsx "Paperclip classified this action as" "Pioneers: Open Intelligence Workforce classified this action as"
+replace ui/src/components/CloudAccessGate.tsx "this Paperclip instance." "this Pioneers: Open Intelligence Workforce instance."
+replace ui/src/features/connections/ConnectionSetupFlow.tsx "Register Paperclip's callback URI in" "Register the Pioneers: Open Intelligence Workforce callback URI in"
+replace ui/src/pages/InstanceGeneralSettings.tsx "Sign out of this Paperclip instance." "Sign out of this Pioneers: Open Intelligence Workforce instance."
+replace ui/src/pages/apps/chat/ChatEndpointSetup.tsx "Configure a public HTTPS URL for this Paperclip instance before" "Configure a public HTTPS URL for this Pioneers: Open Intelligence Workforce instance before"
 
 # ---------------------------------------------------------------- Fehler & Consent
-replace ui/src/components/AppErrorBoundary.tsx "Reloading Paperclip…" "Reloading Open Intelligence Workforce…"
-replace ui/src/components/AppErrorBoundary.tsx "Paperclip hit an error" "Open Intelligence Workforce hit an error"
-replace ui/src/components/AnalyticsConsentBanner.tsx "Paperclip uses analytics to improve the product." "Open Intelligence Workforce uses analytics to improve the product."
+replace ui/src/components/AppErrorBoundary.tsx "Reloading Paperclip…" "Reloading Pioneers: Open Intelligence Workforce…"
+replace ui/src/components/AppErrorBoundary.tsx "Paperclip hit an error" "Pioneers: Open Intelligence Workforce hit an error"
+replace ui/src/components/AnalyticsConsentBanner.tsx "Paperclip uses analytics to improve the product." "Pioneers: Open Intelligence Workforce uses analytics to improve the product."
 
 # ---------------------------------------------------------------- Vendor-Links → OI-Repo
 replace ui/src/components/SidebarAccountMenu.production.tsx 'const DOCS_URL = "https://docs.paperclip.ing/";' 'const DOCS_URL = "https://github.com/aipioneers/intelligence-platform";'
@@ -91,9 +91,9 @@ if [ -f packages/paperclip-runner/rust-toolchain.toml ]; then
 fi
 
 # ---------------------------------------------------------------- Webmanifest
-replace ui/public/site.webmanifest '"name": "Paperclip",' '"name": "Open Intelligence Workforce",'
+replace ui/public/site.webmanifest '"name": "Paperclip",' '"name": "Pioneers: Open Intelligence Workforce",'
 replace ui/public/site.webmanifest '"short_name": "Paperclip",' '"short_name": "OI Workforce",'
-replace ui/public/site.webmanifest '"description": "AI-powered project management and agent coordination platform",' '"description": "Agenten-Steuerzentrale der Open Intelligence Plattform",'
+replace ui/public/site.webmanifest '"description": "AI-powered project management and agent coordination platform",' '"description": "Agenten-Steuerzentrale von Pioneers: Open Intelligence",'
 replace ui/public/site.webmanifest '"theme_color": "#18181b",' '"theme_color": "#FFFFFF",'
 replace ui/public/site.webmanifest '"background_color": "#18181b",' '"background_color": "#FFFFFF",'
 
@@ -116,7 +116,7 @@ const OI_FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Aria
  */
 export function PaperclipLockup({
   decorative = false,
-  title = "Open Intelligence Workforce",
+  title = "Pioneers: Open Intelligence Workforce",
   className,
   ...rest
 }: PaperclipLockupProps) {
@@ -124,7 +124,7 @@ export function PaperclipLockup({
     <svg
       {...rest}
       className={className}
-      viewBox="0 0 300 40"
+      viewBox="0 0 420 40"
       fill="currentColor"
       role={decorative ? undefined : "img"}
       aria-hidden={decorative ? true : undefined}
@@ -132,7 +132,7 @@ export function PaperclipLockup({
       focusable="false"
     >
       <text x="0" y="29" fontFamily={OI_FONT_STACK} fontSize="28" fontWeight="600" letterSpacing="-0.56">
-        Open Intelligence
+        Pioneers: Open Intelligence
       </text>
     </svg>
   );
@@ -141,7 +141,7 @@ export function PaperclipLockup({
 /** The mark alone: OI monogram, theme-adaptive via currentColor. */
 export function PaperclipMark({
   decorative = false,
-  title = "Open Intelligence Workforce",
+  title = "Pioneers: Open Intelligence Workforce",
   className,
   ...rest
 }: PaperclipLockupProps) {
@@ -174,7 +174,7 @@ LOCKUP_EOF
 # Vendor-/Subsystem-Namen (Paperclip Cloud/Runner/Sandbox/Notebook/Dot), URLs.
 node <<'GLOBAL_EOF'
 const fs = require("fs"), path = require("path");
-const REPLACEMENT = "Open Intelligence Workforce";
+const REPLACEMENT = "Pioneers: Open Intelligence Workforce";
 const WORD = "Paperclip";
 const isIdentChar = (ch) => /[A-Za-z0-9_$]/.test(ch || "");
 
@@ -327,7 +327,7 @@ for (const f of files) {
   }
   if (next !== before) {
     // JSX-Tag-Korruption erkennen (esbuild akzeptiert kaputte Tag-Namen!)
-    const jsxTagCorrupt = /<\s*Open Intelligence Workforce\b/.test(next) && !/<\s*Open Intelligence Workforce\b/.test(before);
+    const jsxTagCorrupt = /<\s*Pioneers: Open Intelligence Workforce\b/.test(next) && !/<\s*Pioneers: Open Intelligence Workforce\b/.test(before);
     if (isCode && (!parsesOk(f, next) || jsxTagCorrupt)) {
       fs.writeFileSync(f, before);
       revertedFiles++;

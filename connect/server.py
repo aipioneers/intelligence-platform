@@ -11,20 +11,23 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 EDITION = os.getenv("EDITION", "open").lower()
+BRAND = "Pioneers: Enterprise Intelligence" if EDITION == "enterprise" else "Pioneers: Open Intelligence"
 KNOWLEDGE_URL = os.getenv("KNOWLEDGE_URL", "http://knowledge:8001")
 GUARD_URL = os.getenv("GUARD_URL", "http://ei-guard:8003")
 AUDIT_FILE = Path("/data/audit/mcp_audit_chain.jsonl")
 
 app = FastAPI(
-    title=f"{'Enterprise' if EDITION == 'enterprise' else 'Open'} Intelligence Connect (MCP Hub)",
-    description="MCP-Hub mit Standard-Tools — Teil der Open Intelligence Plattform.",
+    title=f"{BRAND} Connect (MCP Hub)",
+    description="MCP-Hub mit Standard-Tools — Teil der Pioneers-Plattform.",
     version="1.0.0",
 )
 
+_WM_TEXT = BRAND
+_WM_W = 520 if EDITION == "enterprise" else 420
 _WORDMARK_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" role="img" aria-label="Open Intelligence" style="height:28px;width:auto">'
-    '<text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, \'Helvetica Neue\', Arial, sans-serif" '
-    'font-size="28" font-weight="600" letter-spacing="-0.56" fill="#1D1D1F">Open Intelligence</text></svg>'
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_WM_W} 40" role="img" aria-label="{_WM_TEXT}" style="height:28px;width:auto">'
+    f'<text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, \'Helvetica Neue\', Arial, sans-serif" '
+    f'font-size="28" font-weight="600" letter-spacing="-0.56" fill="#1D1D1F">{_WM_TEXT}</text></svg>'
 )
 
 
@@ -61,7 +64,7 @@ def _landing_page(name: str, subline: str) -> str:
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def landing() -> str:
     return _landing_page(
-        f"{'Enterprise' if EDITION == 'enterprise' else 'Open'} Intelligence Connect",
+        f"{BRAND} Connect",
         "MCP-Hub & kuratierte Tools.",
     )
 

@@ -1,7 +1,7 @@
 {
   "realm": "enterprise-intelligence",
   "enabled": true,
-  "displayName": "Enterprise Intelligence SSO",
+  "displayName": "Pioneers: Enterprise Intelligence SSO",
   "roles": {
     "realm": [
       { "name": "ei-admin", "description": "Plattform-Administrator" },

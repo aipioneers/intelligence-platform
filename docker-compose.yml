@@ -134,7 +134,7 @@ services:
       HOST: 0.0.0.0
       PORT: 3080
       MONGO_URI: mongodb://mongodb:27017/LibreChat
-      APP_TITLE: "${BRAND_NAME:-Open Intelligence} Chat"
+      APP_TITLE: "${BRAND_NAME:-Pioneers: Open Intelligence} Chat"
       GATEWAY_MASTER_KEY: ${GATEWAY_MASTER_KEY}
       CREDS_KEY: ${CREDS_KEY}
       CREDS_IV: ${CREDS_IV}

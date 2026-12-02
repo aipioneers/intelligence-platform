@@ -10,20 +10,23 @@ from qdrant_client import QdrantClient
 from qdrant_client.http import models as qmodels
 
 EDITION = os.getenv("EDITION", "open").lower()
+BRAND = "Pioneers: Enterprise Intelligence" if EDITION == "enterprise" else "Pioneers: Open Intelligence"
 QDRANT_URL = os.getenv("QDRANT_URL", "http://qdrant:6333")
 COLLECTION_NAME = os.getenv("KNOWLEDGE_COLLECTION", "intelligence_docs")
 VECTOR_DIM = 64  # Leichtgewichtiger deterministischer Embedding-Fallback für lokalen Start
 
 app = FastAPI(
-    title=f"{'Enterprise' if EDITION == 'enterprise' else 'Open'} Intelligence Knowledge",
-    description="Dokumenten-Ingest, Chunking & Vektorsuche — Teil der Open Intelligence Plattform.",
+    title=f"{BRAND} Knowledge",
+    description="Dokumenten-Ingest, Chunking & Vektorsuche — Teil der Pioneers-Plattform.",
     version="1.0.0",
 )
 
+_WM_TEXT = BRAND
+_WM_W = 520 if EDITION == "enterprise" else 420
 _WORDMARK_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" role="img" aria-label="Open Intelligence" style="height:28px;width:auto">'
-    '<text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, \'Helvetica Neue\', Arial, sans-serif" '
-    'font-size="28" font-weight="600" letter-spacing="-0.56" fill="#1D1D1F">Open Intelligence</text></svg>'
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_WM_W} 40" role="img" aria-label="{_WM_TEXT}" style="height:28px;width:auto">'
+    f'<text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, \'Helvetica Neue\', Arial, sans-serif" '
+    f'font-size="28" font-weight="600" letter-spacing="-0.56" fill="#1D1D1F">{_WM_TEXT}</text></svg>'
 )
 
 
@@ -60,7 +63,7 @@ def _landing_page(name: str, subline: str) -> str:
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def landing() -> str:
     return _landing_page(
-        f"{'Enterprise' if EDITION == 'enterprise' else 'Open'} Intelligence Knowledge",
+        f"{BRAND} Knowledge",
         "Dokumenten-Ingest, Chunking & Vektorsuche.",
     )
 

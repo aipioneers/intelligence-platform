@@ -9,7 +9,7 @@ interface:
 
 endpoints:
   custom:
-    - name: "Open Intelligence Gateway"
+    - name: "Pioneers: Open Intelligence Gateway"
       apiKey: "${GATEWAY_MASTER_KEY}"
       baseURL: "http://gateway:4000/v1"
       models:
@@ -19,5 +19,5 @@ endpoints:
       titleModel: "current_model"
       summarize: false
       forcePrompt: false
-      modelDisplayLabel: "Open Intelligence Gateway"
+      modelDisplayLabel: "Pioneers: Open Intelligence Gateway"
 
